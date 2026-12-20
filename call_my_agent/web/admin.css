@@ -1,0 +1,206 @@
+/* Use the same case, handset, typography and paper as the simulator. */
+:root {--pad:28px; --active:#b93a12; --tone:#fff5ed}
+a {color:inherit; text-decoration:none}
+.sim-link {display:flex; align-items:center; gap:7px; font-size:14px; font-weight:550; color:#41433b; padding:8px 10px; border-radius:10px}
+.sim-link:hover, .small-icon:hover {background:#f2f1eb}
+.sim-link svg {width:18px; height:18px}
+header .brand::after {content:"Управление"; font-size:14px; font-weight:520; color:var(--soft); letter-spacing:-.02em; padding:4px 0 4px 17px; margin-left:6px; border-left:1px solid #dadad2}
+main {width:min(90vw,1192px); grid-template-columns:minmax(0,1.18fr) minmax(414px,1fr); gap:clamp(48px,7vw,104px); padding-block:34px}
+.workbench {position:sticky; top:clamp(26px,calc((100svh - 590px)/2),180px)}
+#screen {font-size:3.88cqw; line-height:1.12; padding-bottom:.2cqw}
+#screen .voice-line {display:flex; gap:1cqw; align-items:center; margin-top:.72cqw; font-size:2.91cqw; line-height:1.08; font-weight:570; letter-spacing:-.08cqw}
+#screen .voice-line svg {width:3.05cqw; height:3.05cqw; stroke-width:2.3}
+#screen .voice-line span, #screen .route-label {display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#screen .route-label {letter-spacing:-.11cqw}
+.lcd-top {font-size:2.35cqw}
+#device.preview .signal i {animation:sound-wave .42s alternate infinite ease-in-out; transform-origin:bottom center}
+#device.preview .signal i:nth-child(2n) {animation-delay:-.22s}
+#device.preview .signal i:nth-child(3) {animation-delay:-.14s}
+@keyframes sound-wave {to {transform:scaleY(.27)}}
+#device.preview .green {filter:brightness(1.2)}
+#digits .selected {outline:.41cqw solid #ffdbc9; outline-offset:.16cqw}
+#digits .key.available::before {width:1.17cqw; height:1.17cqw}
+.shortcuts {gap:15px; color:#54554e}
+.shortcuts button {font-weight:530; font-size:inherit}
+.shortcuts button:hover {color:var(--link)}
+.shortcuts kbd {font-variant-numeric:tabular-nums}
+#editor {max-width:512px}
+nav {height:56px; gap:30px}
+nav button {gap:7px}
+.content {padding-block:23px 22px}
+#loading {padding:30px}
+#state-note {display:flex; align-items:center; gap:8px; justify-content:space-between; padding:12px var(--pad); font-size:14px; color:#7e4211; background:#fff3df}
+#state-note button {flex:none}
+.line-heading {display:flex; align-items:center; gap:14px; margin-bottom:20px; min-width:0}
+.line-heading>div {min-width:0}
+h1 {font-size:clamp(23px,2.1vw,28px); font-weight:690; margin:0; color:#24251f; line-height:1.14; overflow-wrap:anywhere}
+h2,dialog h2 {margin:0; font-size:22px; letter-spacing:-.035em}
+#directory-open {flex:none; width:57px; height:51px; border:1px solid #dfded6; border-radius:13px; background:linear-gradient(#fff,#f4f3ee); gap:3px; box-shadow:0 2px 0 #e4e2db,0 3px 5px #22201508}
+#directory-open:hover {border-color:#aba99d}
+#directory-open #number {font:650 24px/1 var(--mono); letter-spacing:-.075em}
+#directory-open svg {width:14px; height:14px; color:#77786d; stroke-width:2.5}
+#directory-open:active {translate:0 2px; box-shadow:none}
+.subtitle {font-size:13px; line-height:1.35; margin-top:5px; color:var(--soft); display:flex; align-items:center; gap:7px}
+#led {width:7px; height:7px; border-radius:50%; background:#a8a99f; flex:none}
+#led.online {background:#389862}
+#led.wait {background:#d08921}
+.field-heading,.foot,.line-links,.move,.actions,.toggle,#processing {display:flex; align-items:center; gap:10px}
+.field-heading {margin:16px 0 8px; min-height:22px}
+.field-heading strong,.field-heading label {font-weight:580; font-size:14px; letter-spacing:-.017em}
+.field-heading strong,.field-heading label:not(.inherit) {margin-right:auto}
+.field-heading .inherit {display:flex; align-items:center; gap:6px; font-size:13px; font-weight:480; color:#52524b; cursor:pointer}
+input[type="checkbox"] {accent-color:#ce4111; width:16px; height:16px; margin:0; cursor:pointer}
+.small-icon {width:27px; height:27px; color:#65665e; border-radius:7px}
+.small-icon svg {width:18px; height:18px; stroke-width:2}
+.small-icon[aria-pressed=true] {background:#fff0e8; color:#c13307}
+input[type="search"],input:not([type]),input[type="text"],select,textarea {display:block; width:100%; font:500 15px/1.35 var(--ui); letter-spacing:-.01em; color:var(--ink); background:#fff; border:1px solid #dbdad2; border-radius:11px; padding:11px 13px; box-shadow:0 1px 2px #38210008; min-width:0}
+input:not([type]),input[type="text"],select {margin-top:7px; min-height:45px}
+select {appearance:auto; position:static; opacity:1; height:auto; text-overflow:ellipsis}
+input[type="search"] {margin-bottom:9px; font-size:14px; padding-block:8px}
+textarea {font-weight:430; resize:vertical; min-height:65px; max-height:150px}
+textarea:focus,input:not([type]):focus,select:focus,input[type="search"]:focus {outline:0; border-color:#df6641; box-shadow:0 0 0 3px #f567301a}
+.voice-list {border:1px solid #deddd6; border-radius:14px; max-height:207px; overflow:auto; overscroll-behavior:contain; position:relative; scrollbar-width:thin; scrollbar-color:#c9c8bd transparent; background:#fff}
+.voice-option {display:flex; align-items:center; gap:12px; padding:0 14px; min-height:62px}
+.voice-option + .voice-option {border-top:1px solid #ecebe5}
+.voice-option:hover {background:#faf9f6}
+.voice-option.checked {background:var(--tone)}
+.voice-option label {display:flex; align-items:center; padding:9px 0; cursor:pointer; gap:12px; min-width:0; flex:1}
+.voice-option label span {flex:1; min-width:0}
+.voice-option b,.voice-option small {display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+.voice-option b {font-weight:640; font-size:16px; line-height:1.32; letter-spacing:-.023em}
+.voice-option small {font-size:12px; line-height:1.4; font-weight:460; color:#6b6a61; letter-spacing:0; margin-top:1px}
+.voice-option input[type=radio] {width:17px; height:17px; margin:0; accent-color:#d5471c; flex:none; cursor:pointer}
+.voice-option:has(input:disabled) label {color:var(--soft); cursor:default}
+.listen-sample {height:35px; width:35px; border-radius:50%; background:#f0efea; color:#45463e; flex:none}
+.checked .listen-sample {color:#ce4111; background:#ffdfcf}
+.listen-sample:hover:enabled,.listen-sample[aria-pressed=true] {background:#d44215; color:white}
+.listen-sample svg {width:16px; height:16px; stroke:currentColor; fill:currentColor; stroke-width:1; margin-left:1px}
+.listen-sample[aria-busy=true] svg {display:none}
+.listen-sample[aria-busy=true]::before {content:''; width:13px; height:13px; border:2px solid #fff9; border-top-color:white; border-radius:50%; animation:spin .9s linear infinite}
+.voice-list>p {padding:24px 16px; text-align:center}
+.field {margin-top:18px}
+#voice-options .voice-controls {display:flex; gap:10px; flex-wrap:wrap}
+#voice-options label {flex:1 1 136px; min-width:0}
+.stack .field {margin:0}
+.actions {margin-top:17px}
+.actions button {min-height:48px}
+.actions .secondary {flex:1; font-size:14px}
+#voice-actions .secondary {width:50px; flex:none; padding:0}
+#voice-actions .secondary span {display:none}
+.foot,.line-links {margin-top:16px; justify-content:space-between; font-size:13px; flex-wrap:wrap}
+.foot a {font-weight:540; color:#51524c}
+.foot a:hover, .link:hover {color:var(--link); text-decoration:underline}
+#host {color:var(--soft)}
+#host.pc {color:#24774a}
+.stack {display:grid; gap:19px}
+#general-page,.stack {margin:0}
+#empty-page .stack {margin:20px 0}
+#empty-page .hint {margin-top:18px}
+#speech-off .secondary {margin-top:18px}
+.details {display:grid; gap:10px; margin:22px 0 16px; padding:16px 0; border-block:1px solid var(--rule)}
+.details div {display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:14px; color:var(--soft)}
+.details b {font-weight:580; color:var(--ink); text-align:right; overflow-wrap:anywhere}
+.move {margin-top:8px}
+.move select {margin:0; flex:1; width:0}
+.move button {width:auto; flex:none; font-size:14px; min-height:45px}
+#default-listen {width:45px; border-radius:11px}
+#default-listen svg {width:20px; height:20px; fill:none; stroke-width:2}
+.hint {margin-top:7px; font-size:13px; color:#727266; line-height:1.38}
+#download,#general-download {color:#89500b}
+#invite {min-height:42px; font-size:14px}
+.danger {color:#b63328; font-size:13px; gap:5px; font-weight:540}
+.danger svg {width:17px; height:17px}
+.line-links {margin-top:22px; border-top:1px solid var(--rule); padding-top:19px}
+.toggle {justify-content:space-between; cursor:pointer; font-size:15px}
+#editor input[role=switch] {appearance:none; position:relative; width:39px; height:24px; flex:none; border-radius:20px; margin:0}
+input[role=switch] {background:#c6c7c0}
+input[role=switch]:checked {background:#30855b}
+input[role=switch]::before {content:''; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:white; box-shadow:0 1px 3px #0003; transition:transform .16s}
+input[role=switch]:checked::before {transform:translateX(15px)}
+input[type="range"] {display:block; width:100%; accent-color:#d44215; margin:9px 0 0; cursor:pointer}
+output {float:right; color:var(--link); font:600 14px/1.4 var(--mono)}
+#zero-page .foot {margin:0}
+#zero-page .toggle {padding-block:5px}
+#error {margin-top:13px; color:#a9311e; background:#fff0e8; border-radius:9px; padding:10px 12px; font-size:13px}
+#toast {position:fixed; bottom:max(18px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); width:max-content; max-width:90vw; padding:12px 19px; background:#2c352e; color:#fff; font-size:14px; font-weight:510; border-radius:13px; box-shadow:0 4px 17px #15150324; z-index:5; pointer-events:none}
+dialog {width:min(430px,92vw); padding:24px; max-height:min(85vh,760px); overflow:auto}
+dialog::backdrop {background:#22221c55; backdrop-filter:blur(4px)}
+dialog p {margin:14px 0 0; overflow-wrap:anywhere}
+dialog>.primary, dialog>.secondary {margin-top:17px; min-height:44px; font-size:15px}
+#yes.destructive {background:#b62621}
+#code {display:block; border-radius:12px; border:1px dashed #d3d1c6; padding:14px; margin-top:16px; text-align:center; font:620 24px/1.1 var(--mono); color:var(--ink); background:#faf9f4; user-select:all; letter-spacing:.07em}
+#expires {font-size:13px; text-align:center; margin-top:9px}
+#routes {display:grid; margin-top:10px; gap:2px}
+#routes button {display:grid; grid-template-columns:34px minmax(0,1fr) auto; text-align:left; gap:11px; padding:8px 10px; font-size:15px; border-radius:11px; font-weight:560}
+#routes button:hover {background:#f5f5ef}
+#routes button[aria-current=true] {background:#fff1e8; color:var(--active)}
+#routes button b {text-align:center; background:#efeee9; padding:6px; color:#373732; border-radius:8px; font:600 15px/1.2 var(--mono)}
+#routes button[aria-current=true] b {background:#d44215; color:#fff}
+#routes button span,#routes button small {overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+#routes small {font-size:12px; color:var(--soft); font-weight:490; max-width:96px}
+#routes .free span {color:#747568; font-weight:430}
+@media (min-width:821px) and (max-height:780px) {
+  main {padding-block:24px}
+  .content {padding-block:19px}
+  .voice-list {max-height:184px}
+  .voice-option {min-height:58px}
+  .field-heading {margin-top:13px}
+  .line-heading {margin-bottom:14px}
+  .foot {margin-top:13px}
+}
+@media (min-width:821px) and (max-width:1090px) {
+  main {width:94vw; gap:4vw; padding-left:5vw; grid-template-columns:minmax(0,1fr) minmax(365px,43%)}
+  :root {--pad:20px}
+  .shortcuts {font-size:12px; gap:9px}
+  .shortcuts button,.shortcuts>span {gap:4px}
+  nav {gap:21px}
+}
+@media (max-width:820px) {
+  :root {--pad:22px}
+  main {width:min(93vw,512px); padding:20px 0 38px; grid-template-columns:100%; gap:48px}
+  .workbench {position:static; width:min(77vw,360px)}
+  .shortcuts {display:none}
+  header .brand::after {display:none}
+  nav {justify-content:space-between; gap:8px; height:52px}
+  nav button {font-size:14px}
+  .content {padding-block:19px}
+  input:not([type]), select,textarea,input[type=search] {font-size:16px}
+}
+@media (max-width:520px) {
+  :root {--pad:17px}
+  .sim-link {padding:7px; gap:5px; font-size:13px}
+  .workbench {width:82vw}
+  main {padding-top:12px; gap:40px}
+  #editor {scroll-margin-top:12px}
+  .field-heading {gap:8px}
+  .field-heading strong,.field-heading label {font-size:13px}
+  .voice-option {gap:10px; padding-inline:11px}
+  .voice-option label {gap:7px}
+  .listen-sample {height:39px; width:39px}
+  .line-heading {gap:12px; margin-bottom:13px}
+  #directory-open {width:52px; height:46px}
+  .subtitle {font-size:12px}
+}
+@media (max-width:400px) {
+  .sim-link span {display:none}
+  #add {font-size:12px}
+  .field-heading {gap:5px}
+  .inherit {font-size:12px}
+  dialog {padding:18px}
+  .move button {padding-inline:10px}
+}
+@media (max-width:355px) {
+  .field-heading:has(#picker-label) {display:grid; grid-template-columns:1fr auto auto; row-gap:8px}
+  #picker-label {grid-column:1/-1}
+  #inherit-row {justify-self:start}
+  #find {grid-column:2}
+}
+@media (prefers-reduced-motion: reduce) {
+  #device.preview .signal i, .listen-sample[aria-busy=true]::before {animation:none}
+  input[role=switch]::before {transition:none}
+}
+#listen {margin-top:0}
+:is(#listen,#default-listen)[aria-pressed=true] svg:first-of-type,
+:is(#listen,#default-listen):not([aria-pressed=true]) svg:last-of-type {display:none}
+#listen.secondary {background:#fff8f4; color:var(--active); border-color:#f3c7b4; transition:none}
+#listen.secondary:hover:enabled {background:#ffe9dc}

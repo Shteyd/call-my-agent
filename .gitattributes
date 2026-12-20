@@ -1,0 +1,74 @@
+* text=auto eol=lf
+*.[wW][oO][fF][fF]2 binary export-ignore
+*.[wW][oO][fF][fF] binary export-ignore
+*.[tT][tT][fF] binary export-ignore
+*.[oO][tT][fF] binary export-ignore
+*.jpg binary
+
+# Also exclude private work from git archive if accidentally force-added.
+.local/** export-ignore
+recordings/** export-ignore
+line-voice/** export-ignore
+secrets/** export-ignore
+secrets/.env.example -export-ignore
+research/radeon/** export-ignore
+compare_asr.py export-ignore
+speech_pc.py export-ignore
+tests/test_ordered.py export-ignore
+*audio.cpp* export-ignore
+*audiocpp* export-ignore
+*.patch export-ignore
+*.diff export-ignore
+
+# Never export voice data, even if added with git add --force.
+*.[oO][nN][nN][xX] binary export-ignore
+*.[oO][nN][nN][xX].[dD][aA][tT][aA] binary export-ignore
+*.[sS][aA][fF][eE][tT][eE][nN][sS][oO][rR][sS] binary export-ignore
+*.[gG][gG][uU][fF] binary export-ignore
+*.[pP][tT][hH] binary export-ignore
+*.[pP][tT] binary export-ignore
+*.[cC][kK][pP][tT] binary export-ignore
+*.[nN][pP][zZ] binary export-ignore
+*.[nN][pP][yY] binary export-ignore
+*.[bB][iI][nN] binary export-ignore
+*.[mM][pP]3 binary export-ignore
+*.[mM][pP]2 binary export-ignore
+*.[wW][aA][vV] binary export-ignore
+*.[wW][aA][vV][eE] binary export-ignore
+*.[aA][iI][fF] binary export-ignore
+*.[aA][iI][fF][fF] binary export-ignore
+*.[aA][iI][fF][cC] binary export-ignore
+*.[cC][aA][fF] binary export-ignore
+*.[aA][uU] binary export-ignore
+*.[mM]4[aA] binary export-ignore
+*.[mM]4[bB] binary export-ignore
+*.[oO][gG][aA] binary export-ignore
+*.[oO][gG][gG] binary export-ignore
+*.[oO][pP][uU][sS] binary export-ignore
+*.[fF][lL][aA][cC] binary export-ignore
+*.[aA][aA][cC] binary export-ignore
+*.[aA][lL][aA][cC] binary export-ignore
+*.[aA][mM][rR] binary export-ignore
+*.[aA][cC]3 binary export-ignore
+*.[wW][mM][aA] binary export-ignore
+*.[wW][vV] binary export-ignore
+*.[mM][kK][aA] binary export-ignore
+*.[mM][iI][dD] binary export-ignore
+*.[mM][iI][dD][iI] binary export-ignore
+*.[pP][cC][mM] binary export-ignore
+*.[rR][aA][wW] binary export-ignore
+*.[sS]16[lL][eE] binary export-ignore
+*.[fF]32[lL][eE] binary export-ignore
+*.[uU][lL][aA][wW] binary export-ignore
+*.[aA][lL][aA][wW] binary export-ignore
+*.[gG][sS][mM] binary export-ignore
+*.[gG]722 binary export-ignore
+*.[mM][oO][vV] binary export-ignore
+*.[mM][pP]4 binary export-ignore
+*.[wW][eE][bB][mM] binary export-ignore
+*.[mM][kK][vV] binary export-ignore
+*.[aA][vV][iI] binary export-ignore
+*.[mM][pP][eE][gG] binary export-ignore
+*.[mM][pP][gG] binary export-ignore
+*.[mM]4[vV] binary export-ignore
+*.3[gG][pP] binary export-ignore

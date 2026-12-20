@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru" data-host="{{localHost}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Диспетчер · Call My Agent</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="stylesheet" href="/dispatcher.css">
+  <script type="module" src="/dispatcher.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <a href="/" class="brand"><img src="/logo.svg" width="35" height="35" alt="">Call My Agent</a>
+  <a href="/" class="back"><span aria-hidden="true">←</span> К телефону</a>
+</div></header>
+<main>
+  <div class="heading">
+    <div class="intro"><span class="zero" aria-hidden="true">0</span><div>
+      <h1>Диспетчер</h1><p id="desk" role="status">Проверяю подключение…</p>
+    </div></div>
+    <label class="switch"><input type="checkbox" id="enabled" disabled><span></span>На кнопке 0</label>
+  </div>
+  <p id="problem" role="alert" hidden></p>
+  <div class="layout" id="controls" hidden>
+    <section class="panel editor" aria-label="Настройки диспетчера">
+      <nav aria-label="Настройки">
+        <button data-page="profile" aria-pressed="true">Профиль</button>
+        <button data-page="terms" aria-pressed="false">Словарь</button>
+        <button data-page="notes" aria-pressed="false">Память</button>
+      </nav>
+      <div class="page" id="profile">
+        <h2>Как общаться</h2>
+        <div class="columns">
+          <label>Имя диспетчера<input type="text" id="name" maxlength="30" required></label>
+          <label>Как называть вас<input id="address" type="text" maxlength="40" placeholder="Можно оставить пустым"></label>
+          <label>Обращение<select id="form"><option value="ты">На «ты»</option><option value="вы">На «вы»</option></select></label>
+          <label>Голос диспетчера<select id="voice"></select></label>
+        </div>
+        <div id="model-row" hidden>
+          <label>Модель озвучки<select id="voice-model" aria-describedby="budget"></select></label>
+          <p class="hint" id="budget" hidden>При первой загрузке этой модели на M5 Max пик нагрузки на процессор превысил 10%.</p>
+        </div>
+        <div id="voice-options" hidden></div>
+        <p id="from-studio" class="hint" hidden>Выбор из студии. Послушайте приветствие и нажмите «Сохранить», чтобы применить его на кнопке 0.</p>
+        <div class="listen">
+          <button id="listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Послушать приветствие</span></button>
+          <span class="wave" aria-hidden="true"></span>
+        </div>
+        <p class="hint" id="download" hidden></p>
+        <details id="voices" hidden>
+          <summary>Сравнить русские голоса</summary>
+          <p>Готовые примеры после телефонного кодека G.722. Модель каждого примера указана рядом с именем. Чтобы проверить выбранную модель, нажмите «Послушать приветствие».</p>
+          <div class="samples" id="samples"></div>
+          <p class="hint">Имя и роль задаются отдельно. Нажмите «Сохранить», чтобы применить голос к следующим звонкам.</p>
+        </details>
+        <label>Роль и стиль ответа<textarea id="role" rows="4" maxlength="500" required></textarea></label>
+        <label class="check"><input type="checkbox" id="search">Разрешить веб-поиск</label>
+        <p class="hint">Микрофон диспетчера обрабатывается локально. Для ответов модели передаются текст вопроса, профиль, подходящие заметки и недавние реплики этого звонка.</p>
+      </div>
+      <div class="page" id="terms" hidden>
+        <h2>Личный словарь</h2>
+        <p>Добавьте названия проектов, имена или свой сленг. Диспетчер учтёт значение в разговоре и произнесёт термин так, как вы укажете.</p>
+        <div id="words"></div>
+        <button id="add" class="link">＋ Добавить термин</button>
+      </div>
+      <div class="page" id="notes" hidden>
+        <h2>Между звонками</h2>
+        <label class="check"><input type="checkbox" id="memory">Учитывать и запоминать предпочтения</label>
+        <p>Каждый звонок начинается заново. Диспетчер хранит короткие заметки локально. Скажите «Запомни, что я предпочитаю краткие ответы» или «Что ты обо мне помнишь?»</p>
+        <form id="note-form" class="line">
+          <input id="note" type="text" maxlength="180" aria-label="Новая заметка" placeholder="Короткая заметка" required>
+          <button class="secondary">Добавить</button>
+        </form>
+        <p class="hint">Заметки меняются сразу. При отключении памяти они сохранятся и не будут использоваться.</p>
+        <div class="section-title"><h3 id="number-notes">Заметки</h3><button id="refresh" class="link">Обновить</button></div>
+        <ul id="memories"></ul>
+      </div>
+      <footer>
+        <span id="state" role="status"></span>
+        <button class="primary" id="save">Сохранить</button>
+      </footer>
+    </section>
+    <aside>
+      <section class="panel try">
+        <h2>Проверить без звонка</h2>
+        <p>Проверка использует сохранённый профиль. Линии и память останутся без изменений.</p>
+        <form id="test">
+          <textarea id="question" aria-label="Вопрос диспетчеру" placeholder="Какие есть линии?" rows="3" maxlength="800" required></textarea>
+          <button class="secondary">Спросить</button>
+        </form>
+        <div id="answer" role="status" hidden></div>
+        <p id="billing" class="hint" hidden>Ответы модели могут расходовать оплачиваемые токены.</p>
+        <p id="web-status" class="hint" hidden></p>
+      </section>
+      <section class="panel directory">
+        <div class="section-title"><h2>Линии</h2><button type="button" id="refresh-lines" class="link">Обновить</button></div>
+        <ol id="directory"></ol>
+        <p id="no-lines" hidden>Линий пока нет. Скажите «Создай линию», выберите цифру и назовите чат.</p>
+        <p id="available" class="hint"></p>
+        <p><a class="link" href="/#lines">Управление кнопками →</a></p>
+        <p><a class="link" href="/#dispatcher" id="call-zero" hidden>Выбрать диспетчера на веб-телефоне →</a></p>
+        <details>
+          <summary>Что сказать в трубку</summary>
+          <p>«Кто на восьмой линии?» или «Какие кнопки свободны?»</p>
+          <p>«Создай линию пять с названием Проект». Проверьте имя и подтвердите. Для связи с чатом получите код в разделе «Линии».</p>
+          <p>«Переключи меня на восьмую» или цифра <b>8</b>. После сигнала на линии <b>＊</b> вернёт к диспетчеру. Во время ожидания ответа <b>＊</b> запрашивает обратный звонок.</p>
+          <p>«Перенеси линию пять на семь» или «Поменяй местами линии пять и семь».</p>
+          <p>«Можешь положить трубку» или <b>#</b> в паузе при разговоре с диспетчером.</p>
+        </details>
+      </section>
+      <section class="panel studio">
+        <h2>Озвучить текст</h2>
+        <p><a class="link" href="/voices">Библиотека голосов →</a></p>
+        <p><a class="link" href="/studio">Сравнить модели на своём голосе →</a></p>
+        <p>Локальный синтез без звонка и запросов к языковой модели. Профиль останется прежним.</p>
+        <form id="audio">
+          <label>Голос и модель<select id="speaker"></select></label>
+          <label>Текст<textarea id="phrase" rows="3" maxlength="180" required></textarea></label>
+          <p class="hint" id="audio-hint"></p>
+          <button id="generate" class="secondary">Озвучить</button>
+        </form>
+        <div id="recording" hidden>
+          <audio id="result" controls aria-label="Готовая запись"></audio>
+        </div>
+      </section>
+      <section class="panel key">
+        <div class="section-title"><h2 id="provider-name">Модель</h2><span id="provider"></span></div>
+        <p id="key-info">Без ключа доступны линии, словарь, заметки и местное время. Для остальных вопросов добавьте ключ API.</p>
+        <form id="key-form" autocomplete="off">
+          <input type="password" id="key" autocomplete="off" aria-label="Ключ модели" placeholder="Ключ API" spellcheck="false" minlength="12" maxlength="256" required>
+          <div class="actions">
+            <button class="secondary" id="connect">Подключить</button>
+            <button type="button" id="clear-key" class="link" hidden>Отключить</button>
+          </div>
+        </form>
+        <p class="hint" id="key-hint">Для постоянного подключения укажите <code id="key-variable"></code> в <code>secrets/.env</code>. Кнопки в этой форме меняют ключ только до перезапуска.</p>
+      </section>
+      <p class="footnote">На аппарате наберите <b>0</b>, затем снимите трубку. Во время разговора с диспетчером повторное нажатие <b>0</b> перечислит линии. Для проверки звука в браузере есть отдельная кнопка «Эхо».</p>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

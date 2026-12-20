@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru" data-host="{{localHost}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>Голоса · Call My Agent</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="stylesheet" href="/dispatcher.css">
+  <link rel="stylesheet" href="/library.css">
+  <script type="module" src="/library.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <a href="/" class="brand"><img src="/logo.svg" width="35" height="35" alt="">Call My Agent</a>
+  <a href="/" class="back"><span aria-hidden="true">←</span> К телефону</a>
+</div></header>
+<main>
+  <div class="heading">
+    <div><h1>Голоса</h1><p>Сравните звучание на одной фразе и выберите голос для каждой линии.</p></div>
+    <a href="/studio#personal" class="primary add"><span aria-hidden="true">+</span> Добавить голос</a>
+  </div>
+  <p id="loading" role="status">Проверяю библиотеку…</p>
+  <div id="library" hidden>
+    <aside>
+      <section class="panel station">
+        <label for="target">Куда назначить</label>
+        <select id="target"></select>
+        <div class="active">
+          <svg aria-hidden="true"><use href="/icons.svg#wave"/></svg>
+          <div><strong id="current"></strong><span id="mode"></span></div>
+        </div>
+        <div id="processing" hidden>
+          <dl>
+            <div><dt>Озвучка в трубке</dt><dd id="voice-host"></dd></div>
+            <div><dt>Распознавание</dt><dd id="mic-host"></dd></div>
+          </dl>
+          <p id="fallback">Если ПК недоступен, обработку возьмёт на себя сервер.</p>
+        </div>
+        <button class="link" id="inherit" hidden>Вернуть голос по умолчанию</button>
+        <a class="link" id="profile" href="/dispatcher" hidden>Настроить диспетчера →</a>
+      </section>
+      <section class="panel demo">
+        <label>Фраза для сравнения<textarea id="text" rows="4" maxlength="180" autocomplete="off"></textarea></label>
+        <div class="section-title"><button class="link" id="restore">Сбросить текст</button><span id="tempo"></span></div>
+        <p class="hint">Примеры создаются локально. Можно прослушать несколько голосов, не меняя настройки звонка.</p>
+      </section>
+      <a class="back studio-link" href="/studio">Сравнить модели в студии →</a>
+    </aside>
+    <section class="panel choices" aria-label="Библиотека голосов">
+      <div class="filters">
+        <div class="tabs" role="group" aria-label="Фильтр">
+          <button data-filter="all" aria-pressed="true">Все</button>
+          <button data-filter="mine" aria-pressed="false">Свои</button>
+          <button data-filter="ready" aria-pressed="false">На диске</button>
+        </div>
+        <input id="query" type="search" placeholder="Имя или модель" aria-label="Поиск по имени или модели" autocomplete="off">
+      </div>
+      <div id="summary" class="hint"></div>
+      <div id="list"></div>
+      <p id="empty" hidden>Нет подходящих голосов. Измените фильтр или строку поиска.</p>
+    </section>
+  </div>
+  <p id="notice" role="status" hidden></p>
+  <dialog id="manage" aria-labelledby="manage-title" class="panel">
+    <form id="edit">
+      <h2 id="manage-title">Свой голос</h2>
+      <label>Имя<input id="name" maxlength="32" required autocomplete="off"></label>
+      <p class="hint" id="usage"></p>
+      <p id="edit-error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" id="delete" class="link">Удалить</button>
+        <button type="button" id="cancel">Отмена</button>
+        <button type="submit" class="secondary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+</main>
+</body>
+</html>

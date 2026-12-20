@@ -1,0 +1,14 @@
+# Standalone Compose file for a fresh install. No host UID or home-directory mapping.
+name: call-my-agent-portable
+services:
+  phone:
+    extends:
+      file: compose.yaml
+      service: phone
+    volumes:
+      - data:/home/phone/.local/share/call-my-agent
+      - speech:/home/phone/.cache/call-my-agent/speech
+
+volumes:
+  data:
+  speech:

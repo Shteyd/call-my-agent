@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ru" data-host="{{localHost}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Call My Agent — локальный телефон</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/phone.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand"><img width="38" height="38" src="/logo.svg" alt="">Call My Agent</div>
+      <div class="tools">
+        <span id="connection" role="status"><i></i><span>Подключение</span>
+          <button id="enable-ring" hidden title="Разрешить звук в этой вкладке и проверить сигнал">Включить звонок</button>
+        </span>
+        <span class="divider"></span>
+        <a href="/admin" class="admin-entry" rel="noopener" title="Управление телефоном" aria-label="Управление телефоном"><svg><use href="/icons.svg#sliders"/></svg><span>Управление</span></a>
+        <button id="voices" aria-label="Выбрать голос" title="Выбрать голос" aria-haspopup="dialog" hidden>
+          <svg><use href="/icons.svg#wave"/></svg><span>Голос · <b id="voice-name"></b></span><svg><use href="/icons.svg#chevron"/></svg>
+        </button>
+        <button class="icon-btn" id="sound" aria-label="Выключить звук" title="Выключить звук"><svg><use href="/icons.svg#sound"/></svg></button>
+        <button class="icon-btn" id="help" aria-label="Как пользоваться" title="Как пользоваться"><svg><use href="/icons.svg#help"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div id="update" role="status" hidden>
+    Вышла новая версия телефона. <button id="reload" class="link">Обновить вкладку</button>
+  </div>
+  <main>
+    <section class="workbench" aria-label="Настольный телефон">
+      <!-- desk-phone -->
+      <div class="shortcuts" aria-label="Сочетания клавиш">
+        <span><kbd>Пробел</kbd> <span id="space-label">Снять трубку</span></span>
+        <span><kbd>1–9</kbd> Линии</span>
+        <button id="check-line" type="button" title="Проверить запись и воспроизведение"><kbd>0</kbd> Эхо</button>
+        <span><kbd>Esc</kbd> Сброс</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Управление звонком">
+      <nav aria-label="Режим">
+        <button id="main-tab" aria-pressed="true"><svg><use href="/icons.svg#sliders"/></svg><span>Сценарий</span></button>
+        <button id="lines-tab" aria-pressed="false"><svg><use href="/icons.svg#phone"/></svg>Линии</button>
+        <button id="history-tab" aria-pressed="false"><svg><use href="/icons.svg#history"/></svg>Журнал<span id="count" hidden></span></button>
+      </nav>
+      <div class="content" id="main-view">
+        <form id="setup">
+          <h1>Тестовый звонок</h1>
+          <label for="agent">Агент</label>
+          <div class="select">
+            <span class="avatar"><svg><use id="avatar" href="/icons.svg#code"/></svg></span>
+            <b id="agent-label">Codex</b><span class="number" id="extension">Линия 1</span>
+            <svg><use href="/icons.svg#chevron"/></svg>
+            <select id="agent"></select>
+          </div>
+          <div class="label-row">
+            <label for="prompt">Реплика агента</label>
+            <button type="button" id="shuffle" class="link"><svg><use href="/icons.svg#shuffle"/></svg>Другой пример</button>
+          </div>
+          <div class="text-field">
+            <textarea id="prompt" maxlength="320" rows="3" placeholder="Что агент должен спросить?" required></textarea>
+            <span id="counter"></span>
+          </div>
+          <button class="primary" type="submit" id="trigger" disabled><svg><use href="/icons.svg#call"/></svg>Запустить тест</button>
+          <div id="quick" hidden></div>
+        </form>
+
+        <div id="dial" hidden>
+          <h1 id="dial-title">Выберите линию</h1>
+          <p id="dial-hint">Нажмите одну из кнопок телефона или выберите сессию здесь.</p>
+          <div id="selected-line" hidden>
+            <div class="caller"><div class="ring-icon"><svg><use href="/icons.svg#phone"/></svg></div>
+              <strong id="selected-name"></strong><span id="selected-status"></span>
+            </div>
+            <label id="auto-option"><input type="checkbox" id="auto-talk" checked> Разговор без кнопок · пауза <span data-delay>1 с</span></label>
+            <button class="primary accept" id="lift-selected"><svg><use href="/icons.svg#phone"/></svg>Снять трубку</button>
+            <button class="primary" id="bind-selected" hidden>Создать линию</button>
+          </div>
+          <div id="contacts"></div>
+          <button class="secondary cancel" id="dial-cancel">Положить трубку</button>
+        </div>
+
+        <div id="incoming" hidden>
+          <h1 id="in-title">Входящий звонок</h1>
+          <div class="caller">
+            <div class="ring-icon"><svg><use href="/icons.svg#call"/></svg></div>
+            <strong id="in-name"></strong><span id="in-source"></span>
+          </div>
+          <label id="in-option" hidden><input type="checkbox" id="in-auto" checked> Разговор без кнопок · пауза <span data-delay>1 с</span></label>
+          <p id="in-hint">Снимите трубку или нажмите «Принять».</p>
+          <div class="row">
+            <button class="secondary cancel"><svg><use href="/icons.svg#hang"/></svg><span>Отклонить</span></button>
+            <button class="primary accept" id="pickup"><svg><use href="/icons.svg#phone"/></svg>Принять</button>
+          </div>
+        </div>
+
+        <div id="talk" hidden>
+          <div class="title-row"><h1 id="talk-name"></h1><span id="elapsed"></span></div>
+          <div class="bubble"><div id="question"></div>
+            <button id="listen" class="link"><svg><use href="/icons.svg#replay"/></svg><span>Повторить</span></button>
+          </div>
+          <button id="back-to-dispatcher" class="link" hidden>← Вернуться к диспетчеру</button>
+          <div class="label-row">
+            <label for="reply" id="reply-label">Ваш ответ</label>
+            <button id="record" class="link"><svg><use href="/icons.svg#mic"/></svg><span>Говорить</span></button>
+          </div>
+          <p id="desk-talk" hidden></p>
+          <button id="take-over" class="primary" hidden>Продолжить в этой вкладке</button>
+          <div id="awaiting" hidden>
+            <div class="title-row"><b id="wait-title" role="status">Сообщение сохранено</b><span id="wait-time"></span></div>
+            <p id="wait-note"></p>
+            <button id="callback" class="link" hidden><svg><use href="/icons.svg#phone"/></svg>Перезвонить с ответом <kbd>＊</kbd></button>
+          </div>
+          <div id="meter" hidden><canvas height="80" width="540"></canvas><span id="rec-time">0:00</span></div>
+          <p id="partial" hidden></p>
+          <label id="talk-option" hidden><input type="checkbox" id="handsfree"> Отправлять после паузы <span data-delay>1 с</span></label>
+          <textarea id="reply" rows="2" maxlength="240000" placeholder="Скажите, напишите или нажмите цифру"></textarea>
+          <div class="row actions">
+            <button class="secondary cancel" title="Завершить без ответа" aria-label="Завершить без ответа"><svg><use href="/icons.svg#hang"/></svg></button>
+            <button class="primary" id="send" disabled><svg><use href="/icons.svg#send"/></svg>Отправить ответ</button>
+          </div>
+        </div>
+
+        <div id="done" hidden>
+          <h1 id="done-title"></h1>
+          <div class="receipt">
+            <b id="done-agent"></b>
+            <p id="done-question"></p>
+            <b id="done-label"></b>
+            <p id="done-reply"></p>
+          </div>
+          <button class="primary accept" id="pending-reply" hidden>Прослушать ответ</button>
+          <div class="row">
+            <button class="secondary" id="repeat" title="Повторить как тестовый звонок" aria-label="Повторить как тестовый звонок"><svg><use href="/icons.svg#replay"/></svg></button>
+            <button class="primary" id="reset"><svg><use href="/icons.svg#phone"/></svg>Новый звонок</button>
+          </div>
+        </div>
+        <p id="note" role="status" hidden></p>
+        <div class="steps" id="steps" aria-label="Этапы звонка">
+          <div><span><svg><use href="/icons.svg#wave"/></svg></span>Синтез</div>
+          <div><span><svg><use href="/icons.svg#call"/></svg></span>Вызов</div>
+          <div><span><svg><use href="/icons.svg#mic"/></svg></span>Разговор</div>
+          <div><span><svg><use href="/icons.svg#reply"/></svg></span>Ответ</div>
+        </div>
+      </div>
+      <div class="content" id="lines" hidden>
+        <div class="title-row"><h1>Линии</h1><button class="link" id="new-line"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Создать линию</button></div>
+        <p>Выберите линию и снимите трубку. Цифра справа меняет кнопку, сохраняя переписку. <a href="/dispatcher" class="link">Настроить диспетчера на 0</a></p>
+        <p id="direct-hint" hidden>В новом чате Codex в Orca с навыком Call My Agent напишите <b>«Подключи эту сессию к телефону»</b>. Агент позвонит и предложит выбрать цифру.</p>
+        <div id="routes"></div>
+        <button class="link" id="mcp-info"><svg><use href="/icons.svg#code"/></svg>Подключить сессию агента</button>
+        <p id="line-note" role="status" hidden></p>
+      </div>
+      <div class="content" id="history" hidden>
+        <div class="title-row"><h1>Журнал звонков</h1>
+          <button class="icon-btn" id="clear" aria-label="Очистить журнал" title="Очистить журнал"><svg><use href="/icons.svg#trash"/></svg></button>
+        </div>
+        <div id="empty"><svg><use href="/icons.svg#history"/></svg><strong>Звонков пока нет</strong><p>Здесь появятся вопросы и ответы за время работы этой вкладки.</p></div>
+        <div id="entries"></div>
+        <button class="secondary" id="back">К телефону</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="line-editor" aria-labelledby="editor-title">
+    <div class="title-row">
+      <h2 id="editor-title">Создать линию</h2>
+      <button class="icon-btn" id="editor-close" aria-label="Закрыть"><svg><use href="/icons.svg#close"/></svg></button>
+    </div>
+    <form id="editor-form">
+      <fieldset id="slot-list"><legend>Кнопка на телефоне</legend><div></div></fieldset>
+      <label for="line-name">Название сессии</label>
+      <input id="line-name" type="text" required maxlength="36" placeholder="Например, баг в оплате" autocomplete="off">
+      <p id="editor-hint">Сообщения сохранятся локально. После создания вы получите код для подключения чата.</p>
+      <a id="editor-voice" href="/voices" class="link" hidden>Выбрать голос для линии →</a>
+      <button type="submit" class="primary" id="editor-save">Создать линию</button>
+      <button type="button" class="secondary" id="editor-code" hidden>Получить новый код</button>
+      <button type="button" class="link" id="editor-release" hidden>Освободить кнопку</button>
+    </form>
+    <div id="invite" hidden>
+      <p id="invite-note"></p>
+      <code id="invite-code"></code>
+      <p id="invite-ttl"></p>
+      <p>Добавьте MCP-сервер в клиенте агента, затем скопируйте запрос в нужный чат.</p>
+      <code id="invite-url"></code>
+      <code id="invite-text"></code>
+      <button class="primary" id="invite-copy">Скопировать запрос</button>
+      <button class="link" id="invite-done">Готово</button>
+    </div>
+    <div id="confirm-release" hidden>
+      <p id="release-note"></p>
+      <button id="release-now" class="primary">Освободить кнопку</button>
+      <button id="release-back" class="secondary">Отмена</button>
+    </div>
+    <p id="editor-error" role="alert" hidden></p>
+  </dialog>
+  <dialog id="voice-picker" aria-labelledby="voice-title">
+    <div class="title-row">
+      <h2 id="voice-title">Голос по умолчанию</h2>
+      <button class="icon-btn" id="voice-close" aria-label="Закрыть"><svg><use href="/icons.svg#close"/></svg></button>
+    </div>
+    <p>У линий со своим голосом он сохранится. Скорость и пауза общие для всех линий.</p>
+    <p><a href="/voices" class="link">Свои голоса и выбор по линиям →</a></p>
+    <div id="samples" role="group" aria-labelledby="voice-title"></div>
+    <label for="speed">Темп речи <output id="speed-value" for="speed"></output></label>
+    <input type="range" id="speed" min="0.8" max="1.25" step="0.05">
+    <label for="pause">Пауза перед отправкой <output id="pause-value" for="pause"></output></label>
+    <input type="range" id="pause" min="0.6" max="3" step="0.1">
+    <label class="adaptive"><input type="checkbox" id="adaptive"> Сокращать паузу для коротких ответов</label>
+    <p>«Да» и «нет» уйдут быстрее. Для диктовки с паузами эту опцию можно отключить.</p>
+    <p id="voice-status" role="status"></p>
+    <button id="voice-save" class="primary">Сохранить</button>
+  </dialog>
+  <dialog id="guide">
+    <div class="title-row"><h1>Как пользоваться</h1><button class="icon-btn" id="close" aria-label="Закрыть"><svg><use href="/icons.svg#close"/></svg></button></div>
+    <p>Если видите «Включить звонок», нажмите и послушайте короткий сигнал. Оставьте вкладку открытой. Чтобы ответить, нажмите на трубку или <kbd>Пробел</kbd>. Кнопка с динамиком отключает звук и сохраняет выбор.</p>
+    <p>В режиме «Разговор без кнопок» после реплики агента включается микрофон. Сделайте паузу, чтобы передать ответ автоматически. Длительность паузы можно выбрать в меню «Голос». В ручном режиме нажмите «Говорить», затем «Стоп». Проверьте текст и отправьте его. Длинная речь распознаётся фрагментами, сообщение уходит целиком. Ещё можно напечатать ответ или нажать цифры.</p>
+    <p><kbd>＊</kbd> стирает цифру, <kbd>#</kbd> подтверждает ввод. <kbd>Esc</kbd> завершает звонок. Чтобы позвонить агенту, нажмите одну цифру от 1 до 9 и снимите трубку. <kbd>0</kbd> вызывает включённого диспетчера. Для проверки связи нажмите «Эхо». Поменять назначение кнопок можно на вкладке «Линии».</p>
+    <p>Пока ждёте ответа, нажмите <kbd>＊</kbd> или «Перезвонить с ответом». Текущий звонок завершится. Если ответ придёт за 10 минут и телефон будет свободен, раздастся звонок. Иначе ответ останется на линии.</p>
+    <h2>Подключить агента</h2>
+    <p id="direct-guide" hidden>В локальном чате Codex в Orca с навыком Call My Agent напишите «Подключи эту сессию к телефону». Примите звонок, выберите свободную цифру от 1 до 9 без решётки или нажмите 0 для отмены. Для других клиентов используйте MCP.</p>
+    <p>В настройках MCP клиента добавьте Streamable HTTP по этому адресу.</p>
+    <code id="mcp-url"></code>
+    <p>В нужном чате попросите агента закрепить кнопку, например так.</p>
+    <code id="bind-text"></code>
+    <button class="link" id="copy-bind">Скопировать запрос для агента</button>
+    <p>Если агент ещё не проверил линию, сообщение сохранится локально до его подтверждения. Ответ можно прослушать при следующем звонке.</p>
+    <h2>Разовый звонок</h2>
+    <p>Откройте терминал в папке проекта и выполните команду. Ответ вернётся туда же в формате JSON.</p>
+    <code>./cma ask "Когда тебе перезвонить?"</code>
+    <p id="engines"></p>
+  </dialog>
+</body>
+</html>

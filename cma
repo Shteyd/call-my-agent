@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+project="$(CDPATH= cd -P "$(dirname "$0")" && pwd)"
+# GUI clients on macOS can start with a minimal PATH.
+for uv in "$(command -v uv || true)" "${HOME:-}/.local/bin/uv" /opt/homebrew/bin/uv /usr/local/bin/uv; do
+    if [ -n "$uv" ] && [ -x "$uv" ]; then
+        # Resolve output paths at the caller, but import only the installed project.
+        set -- python -I -m call_my_agent "$@"
+        # Respect an existing supported interpreter when a GUI client has a different HOME.
+        if [ -z "${UV_PYTHON:-}" ] && [ -x "$project/.venv/bin/python" ]; then
+            set -- --python "$project/.venv/bin/python" "$@"
+        fi
+        exec "$uv" run --project "$project" --frozen "$@"
+    fi
+done
+if [ -x "$project/.venv/bin/cma" ]; then
+    exec "$project/.venv/bin/cma" "$@"
+fi
+if [ -x "$project/.venv/bin/python" ]; then
+    # Older local environments predate the packaged entry point.
+    cd "$project"
+    exec .venv/bin/python -m call_my_agent "$@"
+fi
+echo 'Для первого запуска установите uv (https://docs.astral.sh/uv/getting-started/installation/).' >&2
+exit 1

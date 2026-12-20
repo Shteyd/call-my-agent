@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+# Resolve a symlinked skill from any workspace before using the repository launcher.
+cd -P "$(dirname "$0")"
+cd ../../..
+exec ./cma "$@"

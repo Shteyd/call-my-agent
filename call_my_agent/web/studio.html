@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>Студия голоса · Call My Agent</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="stylesheet" href="/dispatcher.css">
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/studio.js"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a href="/" class="brand"><img src="/logo.svg" width="35" height="35" alt="">Call My Agent</a>
+    <a href="/voices" class="back"><span aria-hidden="true">←</span> К голосам</a>
+  </div></header>
+  <main>
+    <div class="heading">
+      <div>
+        <h1>Студия голоса</h1>
+        <p>Один образец, одна фраза. Послушайте, как её произносят разные модели.</p>
+      </div>
+      <span class="local">На этом Mac</span>
+    </div>
+    <p id="problem" hidden role="alert"></p>
+    <p id="loading" role="status">Проверяю модели…</p>
+    <div id="desk" hidden>
+      <section class="panel source">
+        <h2>Образец голоса</h2>
+        <div class="tabs">
+          <button id="preset" aria-pressed="true">Готовый голос</button>
+          <button id="personal" aria-pressed="false">Свой голос</button>
+        </div>
+        <div id="library">
+          <label>Тембр<select id="voice"></select></label>
+          <p class="hint">Локальные образцы из профиля диспетчера.</p>
+        </div>
+        <div id="own" hidden>
+          <p>Выберите запись с одним голосом без музыки. Используйте свою речь или запись с разрешения говорящего.</p>
+          <div class="actions">
+            <input id="file" type="file" accept="audio/*,video/*,.m4a,.mp4,.mov,.wav,.mp3,.webm" hidden>
+            <button class="secondary" id="choose">Аудио или видео</button>
+            <button class="mic" id="mic">Записать</button>
+          </div>
+          <p class="hint" id="source-status" role="status">Из файла можно выбрать фрагмент от 3 до 10 секунд.</p>
+          <div id="clip" hidden>
+            <div class="section-title"><h3>Фрагмент</h3><button class="link" id="clear">Убрать запись</button></div>
+            <div class="timeline">
+              <canvas width="800" height="126" id="wave" aria-hidden="true"></canvas>
+              <div id="selection"></div>
+            </div>
+            <label class="slider">Начало<input type="range" id="start" min="0" step="0.05" value="0"><output for="start" id="start-value"></output></label>
+            <label class="slider">Длина<input type="range" id="duration" min="3" max="10" step="0.05" value="8"><output for="duration" id="duration-value"></output></label>
+            <audio controls id="reference" aria-label="Выбранный фрагмент"></audio>
+            <label>Что сказано в записи<textarea id="transcript" rows="3" maxlength="400" placeholder="Впишите слова или нажмите «Распознать»" autocomplete="off"></textarea></label>
+            <div class="actions"><button class="link" id="recognize">Распознать на Mac</button><span id="asr-status" class="hint" role="status"></span></div>
+            <p class="hint">Проверьте слова и пунктуацию. Для VoxCPM2 расшифровка не требуется.</p>
+            <div id="save-panel">
+              <h3>Добавить в библиотеку</h3>
+              <label>Имя голоса<input id="clip-name" maxlength="32" placeholder="Например, Алексей" autocomplete="off"></label>
+              <label>Модель для звонков<select id="clip-model"></select></label>
+              <label id="clip-style-row" hidden>Интонация<select id="clip-style"></select></label>
+              <p class="hint">На Mac останутся выбранный фрагмент, его текст и настройки. Если поле с текстом пустое, распознаю речь перед сохранением.</p>
+              <button class="secondary" id="save-clip">Сохранить голос</button>
+              <p id="clip-saved" role="status" hidden>Голос сохранён. <a class="link" id="open-clip" href="/voices">Послушать и назначить →</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="section-title text-heading">
+          <h2>Новая фраза</h2><span id="count"></span>
+        </div>
+        <textarea id="text" rows="4" aria-label="Текст для синтеза" maxlength="180" autocomplete="off">В субботу в парке откроется выставка. Вход свободный, экскурсия начнётся в полдень.</textarea>
+        <div id="phrases" class="actions" aria-label="Примеры текста">
+          <button>Кофе</button><button>Встреча</button><button>Ошибка</button><button>Линия</button>
+        </div>
+        <p class="hint privacy">На этот Mac передаются только выбранный звук и текст. При сравнении они остаются в памяти. Голос телефона вы назначаете отдельно.</p>
+      </section>
+      <section class="renders">
+        <div class="section-title">
+          <h2>Модели</h2>
+          <button class="primary" id="all">Сравнить все</button>
+        </div>
+        <p id="status" role="status"></p>
+        <div id="cards"></div>
+        <p class="hint">Модели запускаются по очереди. Первое обращение включает загрузку весов в память. После 30 секунд простоя речевой процесс завершается.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

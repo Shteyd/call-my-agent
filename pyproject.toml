@@ -1,0 +1,95 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "call-my-agent"
+version = "0.4.0"
+description = "A local browser and SIP phone for talking to agents over MCP"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.13"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "httpx2>=2.10,<3",
+    "mcp==2.3.0",
+    "numpy==2.4.6",
+    "onnxruntime==1.32.0",
+    "piper-tts==1.9.2",
+    "pydantic>=2,<3",
+    "python-dotenv>=1.2,<2",
+    "starlette>=1.0,<2",
+    "supertonic==1.3.1",
+    "uvicorn>=0.45,<1",
+]
+
+[project.scripts]
+cma = "call_my_agent.cli:cli"
+
+[project.urls]
+Repository = "https://github.com/Shteyd/call-my-agent"
+Documentation = "https://github.com/Shteyd/call-my-agent#readme"
+
+[project.optional-dependencies]
+mlx = [
+    "mlx-audio==0.6.12 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
+    "pyloudnorm==0.2.0 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
+    "scipy>=1.12,<2 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
+]
+
+# Keep both build formats independent of the local Git index and model caches.
+[tool.hatch.build]
+exclude = [
+    "**/.local/**",
+    "**/recordings/**",
+    "**/line-voice/**",
+    "**/secrets/**",
+    "**/radeon/**",
+    "**/*audio.cpp*",
+    "**/*audiocpp*",
+    "**/*audio-cpp*",
+    "**/*audio_cpp*",
+]
+include = [
+    "/call_my_agent/**/*.py",
+    "/call_my_agent/speech/caramel.json",
+    "/call_my_agent/speech/kokoro.json",
+    "/call_my_agent/speech/qwen.json",
+    "/call_my_agent/speech/studio.json",
+    "/call_my_agent/speech/supertonic.json",
+    "/call_my_agent/speech/vendor/caramel2/LICENSE",
+    "/call_my_agent/speech/vendor/caramel2/NOTICE",
+    "/call_my_agent/speech/vendor/caramel2/README.md",
+    "/call_my_agent/web/*.html",
+    "/call_my_agent/web/*.js",
+    "/call_my_agent/web/*.css",
+    "/call_my_agent/web/*.svg",
+]
+
+[tool.hatch.build.targets.sdist.force-include]
+"sip/build.sh" = "sip/build.sh"
+"sip/desk.cpp" = "sip/desk.cpp"
+"sip/Makefile" = "sip/Makefile"
+
+[tool.hatch.build.targets.wheel.force-include]
+"sip/build.sh" = "call_my_agent/_sip/build.sh"
+"sip/desk.cpp" = "call_my_agent/_sip/desk.cpp"
+"sip/Makefile" = "call_my_agent/_sip/Makefile"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["call_my_agent"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["call_my_agent/speech/vendor"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]

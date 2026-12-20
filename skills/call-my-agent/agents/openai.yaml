@@ -1,0 +1,4 @@
+interface:
+  display_name: "Call My Agent"
+  short_description: "Звонки между телефоном и текущим чатом Orca"
+  default_prompt: "Используй $call-my-agent, чтобы подключить этот чат к телефону."

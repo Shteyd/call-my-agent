@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru" data-host="{{localHost}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Управление телефоном · Call My Agent</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/phone.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="/" class="brand"><img width="38" height="38" src="/logo.svg" alt="">Call My Agent</a>
+    <div class="tools">
+      <span id="connection" role="status"><i></i><span>Подключение</span></span>
+      <span class="divider"></span>
+      <a href="/" class="sim-link" aria-label="Симулятор звонков"><svg><use href="/icons.svg#phone"/></svg><span>Симулятор</span></a>
+      <button type="button" class="icon-btn" id="guide" aria-label="Как пользоваться" title="Как пользоваться"><svg><use href="/icons.svg#help"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="workbench" aria-label="Пульт управления телефоном">
+    <!-- desk-phone -->
+    <div class="shortcuts" aria-label="Управление с клавиатуры">
+      <span><kbd>1–9</kbd> Линии</span>
+      <button type="button" data-shortcut="0"><kbd>0</kbd> Диспетчер</button>
+      <button type="button" data-shortcut="*"><kbd>＊</kbd> Общие</button>
+      <button type="button" data-shortcut="#"><kbd>#</kbd> Список</button>
+    </div>
+  </section>
+  <section class="panel" id="editor" aria-label="Управление телефоном">
+    <nav aria-label="Настройки">
+      <button data-page="voice" aria-pressed="true"><svg><use href="/icons.svg#wave"/></svg>Голос</button>
+      <button data-page="line" aria-pressed="false"><svg><use href="/icons.svg#phone"/></svg><span id="line-tab">Линия</span></button>
+      <button data-page="general" aria-pressed="false"><svg><use href="/icons.svg#sliders"/></svg>Общие</button>
+    </nav>
+    <div id="state-note" role="status" hidden><span></span><button class="link" id="refresh">Обновить</button></div>
+    <p id="loading" role="status">Загружаю настройки…</p>
+    <div class="content" id="content" hidden>
+      <div class="line-heading">
+        <button id="directory-open" aria-label="Список линий" title="Список линий" aria-haspopup="dialog"><span id="number"></span><svg><use href="/icons.svg#chevron"/></svg></button>
+        <div><h1 id="title"></h1><div class="subtitle"><span id="led"></span><span id="status"></span></div></div>
+      </div>
+      <div id="voice-page" hidden>
+        <div class="field-heading">
+          <strong id="picker-label">Голос линии</strong>
+          <label class="inherit" id="inherit-row"><input id="inherit" type="checkbox">Как у всех</label>
+          <button type="button" id="find" class="small-icon" aria-label="Найти голос" title="Найти голос"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.4"/><path d="m15 15 5 5"/></svg></button>
+          <a class="link" id="add" href="/studio#personal" title="Добавить голос">+ Добавить</a>
+        </div>
+        <input type="search" id="search" placeholder="Имя или модель" aria-label="Поиск по имени или модели" maxlength="64" hidden>
+        <div class="voice-list" id="choices" role="group" aria-labelledby="picker-label"></div>
+        <div id="model-field" class="field" hidden><label for="model">Модель озвучки</label><select id="model"></select></div>
+        <div id="voice-options" class="field" hidden></div>
+        <div class="field-heading">
+          <label for="phrase">Фраза для пробы</label>
+          <button id="different" class="link"><svg><use href="/icons.svg#shuffle"/></svg>Другой пример</button>
+        </div>
+        <textarea id="phrase" rows="2" maxlength="180" spellcheck="false">Привет! Я на связи. Как у тебя дела? Рассказывай.</textarea>
+        <p id="download" class="hint" hidden></p>
+        <div id="voice-actions" class="actions">
+          <button id="listen" type="button" class="primary" aria-label="Послушать голос"><svg><use href="/icons.svg#sound"/></svg><svg><use href="/icons.svg#stop"/></svg><span>Послушать голос</span></button>
+          <button id="apply" type="button" class="primary" hidden><svg><use href="/icons.svg#check"/></svg><span>Сохранить голос</span></button>
+        </div>
+        <div class="foot"><a id="all-voices" href="/voices">Библиотека голосов ↗</a><button type="button" id="reset-voice" class="link" hidden>Отменить выбор</button><span id="host"></span></div>
+      </div>
+
+      <div id="empty-page" hidden>
+        <p>На эту кнопку можно подключить новый чат. После создания линии выберите для неё голос.</p>
+        <form id="create-form" class="stack">
+          <label>Название линии<input id="new-label" required maxlength="36" autocomplete="off" placeholder="Например, Работа"></label>
+          <button class="primary" type="submit"><svg><use href="/icons.svg#phone"/></svg>Создать линию</button>
+        </form>
+        <p class="hint">Для подключения чата вы получите одноразовый код. Линию можно создать заранее.</p>
+      </div>
+
+      <div id="line-page" hidden>
+        <form id="rename-form" class="stack">
+          <label>Название линии<input id="label" required maxlength="36" autocomplete="off"></label>
+          <button class="primary" id="rename" type="submit" hidden>Сохранить название</button>
+        </form>
+        <div id="telemetry" class="details"></div>
+        <button type="button" id="invite" class="secondary" hidden>Получить новый код</button>
+        <div class="field"><label for="swap">Перенести на кнопку</label>
+          <div class="move"><select id="swap"></select><button type="button" class="secondary" id="move">Перенести</button></div>
+        </div>
+        <p class="hint" id="move-note"></p>
+        <div class="line-links">
+          <button id="release" class="danger"><svg><use href="/icons.svg#trash"/></svg>Освободить кнопку</button>
+          <button id="to-voices" class="link">Выбрать голос →</button>
+        </div>
+      </div>
+
+      <form id="zero-page" class="stack" hidden>
+        <label class="toggle">Диспетчер на кнопке 0<input type="checkbox" id="enabled" role="switch"></label>
+        <label>Имя диспетчера<input id="dispatcher-name" maxlength="30" required autocomplete="off"></label>
+        <div>
+          <label class="toggle">Поиск в интернете<input type="checkbox" id="web-search" role="switch"></label>
+          <p class="hint" id="provider"></p>
+        </div>
+        <button class="primary" id="save-zero" type="submit">Сохранить настройки</button>
+        <div class="foot"><a href="/dispatcher">Роль, словарь и память ↗</a><button id="zero-voice" type="button" class="link">Выбрать голос →</button></div>
+      </form>
+
+      <form id="general-page" class="stack" hidden>
+        <div class="field">
+          <label for="default-voice">Голос по умолчанию</label>
+          <div class="move"><select id="default-voice"></select><button type="button" class="listen-sample" id="default-listen" title="Послушать" aria-label="Послушать общий голос"><svg><use href="/icons.svg#sound"/></svg><svg><use href="/icons.svg#stop"/></svg></button></div>
+          <p class="hint">Применится к линиям без своего голоса.</p>
+        </div>
+        <label for="speed">Темп речи <output id="speed-value" for="speed"></output>
+          <input type="range" id="speed" min="0.8" max="1.25" step="0.05"></label>
+        <label for="pause">Пауза перед ответом <output id="pause-value" for="pause"></output>
+          <input type="range" id="pause" min="0.6" max="3" step="0.1"></label>
+        <div>
+          <label class="toggle">Ждать продолжения мысли<input type="checkbox" id="adaptive" role="switch"></label>
+          <p class="hint">Пауза подстраивается под речь. Темп и пауза общие для всех линий.</p>
+        </div>
+        <p class="hint" id="general-download" hidden></p>
+        <button class="primary" type="submit" id="save-default">Сохранить настройки</button>
+      </form>
+      <div id="speech-off" hidden><p>Голосовые модели выключены. Запустите сервер с речью, чтобы выбирать и слушать голоса.</p><button id="line-only" class="secondary">Управлять линией</button></div>
+      <p id="error" role="alert" hidden></p>
+    </div>
+  </section>
+</main>
+
+<dialog id="directory" aria-labelledby="directory-title">
+  <div class="title-row"><h2 id="directory-title">Кнопки телефона</h2><button class="icon-btn" data-close aria-label="Закрыть"><svg><use href="/icons.svg#close"/></svg></button></div>
+  <div id="routes"></div>
+</dialog>
+<dialog id="pairing" aria-labelledby="pair-title">
+  <div class="title-row"><h2 id="pair-title">Подключить чат</h2><button class="icon-btn" data-close aria-label="Закрыть"><svg><use href="/icons.svg#close"/></svg></button></div>
+  <p id="pair-hint"></p>
+  <strong id="code"></strong>
+  <p id="expires"></p>
+  <button class="primary" id="copy">Скопировать запрос для чата</button>
+  <button class="secondary" data-close>Готово</button>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title"></h2>
+  <p id="confirm-text"></p>
+  <div class="actions"><button class="secondary" data-close id="cancel">Отмена</button><button class="primary" id="yes"></button></div>
+</dialog>
+<dialog id="manual" aria-labelledby="manual-title">
+  <div class="title-row"><h2 id="manual-title">Управление телефоном</h2><button class="icon-btn" data-close aria-label="Закрыть"><svg><use href="/icons.svg#close"/></svg></button></div>
+  <p>Нажмите цифру на телефоне. Справа появятся её чат и голос. Ноль отвечает за диспетчера. Свободная кнопка предложит создать линию.</p>
+  <p>Трубка, зелёная кнопка и пробел проигрывают пример в браузере. Красная кнопка останавливает звук. Нажатия в этой панели не вызывают физический аппарат.</p>
+  <p>Динамик включает или выключает звук клавиш. Круглая стрелка возвращает на предыдущую линию. Звёздочка открывает общие настройки, решётка показывает весь список.</p>
+  <p>Выберите имя голоса, затем нажмите «Сохранить голос». Чтобы использовать общую настройку, отметьте «Как у всех» и сохраните.</p>
+  <button class="secondary" data-close>Понятно</button>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

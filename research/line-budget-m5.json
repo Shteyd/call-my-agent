@@ -1,0 +1,102 @@
+{
+  "cores": 18,
+  "model_verification_s": 2.283,
+  "warmup_s": 1.524,
+  "peak_mib": 8344,
+  "resident_after_mib": 7499,
+  "cpu_load_peak_percent": 17.37,
+  "cpu_active_peak_percent": 5.32,
+  "cpu_active_mean_percent": 3.87,
+  "gpu_system_before_percent": {
+    "samples": 13,
+    "median": 0,
+    "mean": 2.4,
+    "max": 31
+  },
+  "gpu_system_active_percent": {
+    "samples": 105,
+    "median": 91,
+    "mean": 89.6,
+    "max": 96
+  },
+  "phrases": [
+    {
+      "first_s": 0.424,
+      "render_s": 1.983,
+      "audio_s": 3.158,
+      "min_buffer_s": 0.374,
+      "cpu_peak_percent": 4.26,
+      "gpu_system_percent": {
+        "samples": 12,
+        "median": 91.0,
+        "mean": 90.7,
+        "max": 92
+      }
+    },
+    {
+      "first_s": 0.412,
+      "render_s": 2.014,
+      "audio_s": 3.111,
+      "min_buffer_s": 0.374,
+      "cpu_peak_percent": 4.33,
+      "gpu_system_percent": {
+        "samples": 12,
+        "median": 90.0,
+        "mean": 89.7,
+        "max": 94
+      }
+    },
+    {
+      "first_s": 0.414,
+      "render_s": 3.185,
+      "audio_s": 5.062,
+      "min_buffer_s": 0.371,
+      "cpu_peak_percent": 4.02,
+      "gpu_system_percent": {
+        "samples": 19,
+        "median": 91,
+        "mean": 90.6,
+        "max": 92
+      }
+    },
+    {
+      "first_s": 0.413,
+      "render_s": 1.515,
+      "audio_s": 2.322,
+      "min_buffer_s": 0.371,
+      "cpu_peak_percent": 4.04,
+      "gpu_system_percent": {
+        "samples": 9,
+        "median": 91,
+        "mean": 90.8,
+        "max": 92
+      }
+    },
+    {
+      "first_s": 0.42,
+      "render_s": 2.327,
+      "audio_s": 3.483,
+      "min_buffer_s": 0.374,
+      "cpu_peak_percent": 5.01,
+      "gpu_system_percent": {
+        "samples": 14,
+        "median": 90.5,
+        "mean": 89.4,
+        "max": 96
+      }
+    },
+    {
+      "first_s": 0.438,
+      "render_s": 5.716,
+      "audio_s": 8.884,
+      "min_buffer_s": 0.361,
+      "cpu_peak_percent": 4.5,
+      "gpu_system_percent": {
+        "samples": 34,
+        "median": 91.0,
+        "mean": 91.1,
+        "max": 94
+      }
+    }
+  ]
+}

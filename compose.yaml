@@ -1,0 +1,43 @@
+name: call-my-agent
+services:
+  phone:
+    build: .
+    image: ${CMA_IMAGE:-call-my-agent:local}
+    init: true
+    restart: unless-stopped
+    command: ["serve", "--port", "${CMA_PORT:-8765}"]
+    ports:
+      - "127.0.0.1:${CMA_PORT:-8765}:${CMA_PORT:-8765}"
+    environment:
+      CMA_SECRETS_DIR: /run/secrets/call-my-agent
+      CMA_LLM_PROVIDER: ${CMA_LLM_PROVIDER:-deepseek}
+      CMA_PORT: ${CMA_PORT:-8765}
+      CMA_TEXT_ONLY: ${CMA_TEXT_ONLY:-0}
+    volumes:
+      - type: bind
+        source: ${CMA_SECRETS_DIR:-./secrets}
+        target: /run/secrets/call-my-agent
+        read_only: true
+      - "${CMA_DATA_DIR:-${HOME:-.}/.local/share/call-my-agent}:/home/phone/.local/share/call-my-agent"
+      - "${CMA_SPEECH_DIR:-${HOME:-.}/.cache/call-my-agent/speech}:/home/phone/.cache/call-my-agent/speech"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          endpoint=ready;
+          if [ "$$CMA_TEXT_ONLY" = 1 ]; then endpoint=health; fi;
+          exec curl -fsS --noproxy "*" "http://127.0.0.1:$$CMA_PORT/api/$$endpoint"
+      start_period: 5m
+      start_interval: 2s
+      interval: 30s
+      timeout: 4s
+      retries: 3
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "2"
